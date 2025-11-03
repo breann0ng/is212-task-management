@@ -1,0 +1,52 @@
+{
+  "name": "is212-task-management-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:notifications": "vitest src/tests/notification*.test.js",
+    "test:comprehensive": "vitest src/tests/notificationComprehensive.test.js",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest --coverage",
+    "test:e2e": "npx playwright test"
+  },
+  "playwright": {
+    "version": "1.36.0"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.3.67",
+    "axios": "^1.12.2",
+    "chart.js": "^4.5.1",
+    "datatables.net": "^2.3.4",
+    "datatables.net-vue3": "^3.0.4",
+    "firebase": "^11.0.0",
+    "frappe-gantt": "^1.0.4",
+    "frappe-gantt-next": "^2.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.3",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5",
+    "vuetify": "^3.4.7"
+  },
+  "devDependencies": {
+    "@pinia/testing": "^0.1.7",
+    "@playwright/test": "^1.56.1",
+    "@vitejs/plugin-vue": "^5.0.3",
+    "@vitest/coverage-v8": "^3.2.4",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "23.0.1",
+    "vite": "^5.0.11",
+    "vitest": "^3.2.4"
+  },
+  "resolutions": {
+    "parse5": "^7.0.0"
+  },
+  "overrides": {
+    "parse5": "^7.0.0"
+  }
+}

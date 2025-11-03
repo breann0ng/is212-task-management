@@ -1,0 +1,204 @@
+/* Custom Theme Variables */
+:root {
+  --bg-primary: #f5f4f2;
+  --bg-secondary: #ffffff;
+  --primary: #7b92d1;
+  --secondary: #3a5998;
+  --accent-light: #c5d49a; /*background of button*/
+  --accent-dark: #3d3d3d; /*font colour*/
+  --text-primary: #3d3d3d;
+  --text-secondary: #7b92d1;
+  --add-task-bg: #6b9b6b; /* Green for Add Task in light mode */
+  --add-task-hover: #5a8a5a;
+
+  /* Base font settings */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2a2a2a;
+  --primary: #7b92d1;
+  --secondary: #c5d49a;
+  --accent-light: #7b92d1;
+  --accent-dark: #f5f4f2;
+  --text-primary: #f5f4f2;
+  --text-secondary: #c5d49a;
+  --add-task-bg: #5a7a9b; /* Blue for Add Task in dark mode */
+  --add-task-hover: #7b92d1;
+}
+
+/* Apply theme colors */
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-width: 320px;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+button {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 0.75em 1.5em;
+  font-size: 0.875em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--accent-light);
+  color: var(--accent-dark);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+button:hover {
+  border-color: var(--secondary);
+  background-color: var(--bg-secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.card {
+  padding: 2em;
+  background-color: transparent;
+  color: var(--text-primary);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#app {
+  padding: 0;
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Vuetify overrides for theme compatibility */
+.v-application {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.v-main {
+  background-color: var(--bg-primary) !important;
+  padding: 70px 24px 24px 24px !important;
+}
+
+/* Remove all card backgrounds - everything should be transparent */
+.v-card {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* General button styles */
+.v-btn {
+  background-color: var(--accent-light) !important;
+  color: var(--accent-dark) !important;
+  border: 1px solid #e5e7eb !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+.v-btn:hover {
+  background-color: var(--bg-secondary) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+}
+
+.v-btn--variant-outlined {
+  background-color: transparent !important;
+  border: 1px solid var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.v-btn--variant-outlined:hover {
+  background-color: var(--accent-light) !important;
+}
+
+/* Add Task button - using CSS variables for easy theme switching */
+.add-task-btn,
+.header-right .v-btn {
+  background-color: var(--add-task-bg) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.add-task-btn:hover,
+.header-right .v-btn:hover {
+  background-color: var(--add-task-hover) !important;
+  color: white !important;
+  box-shadow: 0 2px 6px rgba(107, 155, 107, 0.3) !important;
+  transform: translateY(-1px) !important;
+}
+
+[data-theme="dark"] .add-task-btn:hover,
+[data-theme="dark"] .header-right .v-btn:hover {
+  box-shadow: 0 2px 6px rgba(90, 122, 155, 0.3) !important;
+}
+
+.v-snackbar {
+  /* background-color: var(--secondary) !important; */
+  background-color: transparent;
+  color: var(--text-primary) !important;
+}
+
+/* Success message styling */
+.success-message {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+/* Dark mode specific overrides */
+[data-theme="dark"] button {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .success-message {
+  background-color: #064e3b;
+  color: #a7f3d0;
+}
+
+html, body, #app, .v-application, .v-main {
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  box-sizing: border-box;
+}
